@@ -2660,6 +2660,23 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Run audio device, Silero VAD, in-memory Edge TTS, and EchoGate self-tests and exit.",
     )
     parser.add_argument(
+        "--ui",
+        action="store_true",
+        help="Launch the Ana & FormBharo Voice Studio Web UI (http://127.0.0.1:8000).",
+    )
+    parser.add_argument(
+        "--host",
+        type=str,
+        default="127.0.0.1",
+        help="Host address for --ui server (default: 127.0.0.1).",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8000,
+        help="Port for --ui server (default: 8000).",
+    )
+    parser.add_argument(
         "--save-json",
         type=str,
         default=None,
@@ -2687,6 +2704,12 @@ def main() -> int:
 
     if args.list_devices:
         list_audio_devices()
+        return 0
+
+    if args.ui:
+        from web_app import run_web_server
+        print(f"\n🌐 Starting Ana & FormBharo Voice Studio at http://{args.host}:{args.port}/\n")
+        run_web_server(host=args.host, port=args.port)
         return 0
 
     if args.check:
